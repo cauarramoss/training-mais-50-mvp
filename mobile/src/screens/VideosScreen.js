@@ -1,8 +1,17 @@
 import React, { useState, useCallback } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Linking } from 'react-native';
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  StyleSheet,
+  Modal,
+  Image,
+  Pressable,
+} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from '@react-navigation/native';
-import { Play, CheckCircle2 } from 'lucide-react-native';
+import { Play, CheckCircle2, X } from 'lucide-react-native';
 import BackButton from '../components/BackButton';
 import { api } from '../services/api';
 
@@ -11,6 +20,7 @@ export default function VideosScreen({ navigation }) {
   const [exercises, setExercises] = useState([]);
   const [treinoHoje, setTreinoHoje] = useState(null);
   const [completed, setCompleted] = useState(false);
+  const [selectedExercise, setSelectedExercise] = useState(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -62,11 +72,11 @@ export default function VideosScreen({ navigation }) {
           <TouchableOpacity
             key={ex.id || idx}
             style={styles.card}
-            onPress={() => ex.videoUrl && Linking.openURL(ex.videoUrl)}
+            onPress={() => setSelectedExercise(ex)}
             activeOpacity={0.8}
           >
             <View style={styles.thumb}>
-              <Play size={28} color="#FFFFFF" />
+              <Play size={28} color="#3ee084" />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.exName}>{ex.nome}</Text>
@@ -88,6 +98,68 @@ export default function VideosScreen({ navigation }) {
           <Text style={styles.finishBtnText}>Finalizar Treino</Text>
         )}
       </TouchableOpacity>
+
+      {/* POPUP COM O GIF ANIMADO NA MESMA TELA */}
+      <Modal
+        visible={selectedExercise !== null}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setSelectedExercise(null)}
+      >
+        <Pressable
+          style={styles.modalOverlay}
+          onPress={() => setSelectedExercise(null)}
+        >
+          <Pressable style={styles.modalCard} onPress={() => {}}>
+            {selectedExercise && (
+              <>
+                <View style={styles.modalHeader}>
+                  <Text style={styles.modalBadge}>
+                    {selectedExercise.categoria} • {selectedExercise.series}
+                  </Text>
+                  <TouchableOpacity
+                    onPress={() => setSelectedExercise(null)}
+                    style={styles.closeIconBtn}
+                  >
+                    <X size={24} color="#D1D5DB" />
+                  </TouchableOpacity>
+                </View>
+
+                <Text style={styles.modalTitle}>{selectedExercise.nome}</Text>
+
+                <View style={styles.gifBox}>
+                  {selectedExercise.videoUrl ? (
+                    <Image
+                      source={{ uri: selectedExercise.videoUrl }}
+                      style={styles.gifImage}
+                      resizeMode="contain"
+                    />
+                  ) : (
+                    <Text style={styles.noGifText}>Demonstração indisponível</Text>
+                  )}
+                </View>
+
+                {selectedExercise.instrucoes && (
+                  <View style={styles.instructionsBox}>
+                    <Text style={styles.instructionsLabel}>Como executar:</Text>
+                    <Text style={styles.instructionsText}>
+                      {selectedExercise.instrucoes}
+                    </Text>
+                  </View>
+                )}
+
+                <TouchableOpacity
+                  style={styles.modalCloseBtn}
+                  onPress={() => setSelectedExercise(null)}
+                  activeOpacity={0.85}
+                >
+                  <Text style={styles.modalCloseBtnText}>Fechar Demonstração</Text>
+                </TouchableOpacity>
+              </>
+            )}
+          </Pressable>
+        </Pressable>
+      </Modal>
     </ScrollView>
   );
 }
@@ -114,7 +186,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: '#1F2937',
     borderWidth: 1,
-    borderColor: '#4B5563',
+    borderColor: '#3ee084',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -133,4 +205,92 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   finishBtnText: { color: '#4ADE80', fontSize: 20, fontWeight: 'bold' },
+
+  // Estilos do Popup (Modal)
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.85)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: 20,
+  },
+  modalCard: {
+    width: '100%',
+    maxWidth: 420,
+    backgroundColor: '#111827',
+    borderRadius: 20,
+    padding: 20,
+    borderWidth: 2,
+    borderColor: '#3ee084',
+  },
+  modalHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 6,
+  },
+  modalBadge: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#3ee084',
+  },
+  closeIconBtn: {
+    padding: 4,
+  },
+  modalTitle: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 14,
+  },
+  gifBox: {
+    width: '100%',
+    height: 250,
+    backgroundColor: '#030712',
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: '#374151',
+    alignItems: 'center',
+    justifyContent: 'center',
+    overflow: 'hidden',
+    marginBottom: 14,
+  },
+  gifImage: {
+    width: 230,
+    height: 230,
+  },
+  noGifText: {
+    color: '#9CA3AF',
+    fontSize: 16,
+  },
+  instructionsBox: {
+    backgroundColor: '#030712',
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: '#1F2937',
+    marginBottom: 16,
+  },
+  instructionsLabel: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#3ee084',
+    marginBottom: 4,
+  },
+  instructionsText: {
+    fontSize: 16,
+    color: '#E5E7EB',
+    lineHeight: 22,
+  },
+  modalCloseBtn: {
+    backgroundColor: '#3ee084',
+    paddingVertical: 14,
+    borderRadius: 12,
+    alignItems: 'center',
+  },
+  modalCloseBtnText: {
+    color: '#030712',
+    fontSize: 18,
+    fontWeight: 'bold',
+  },
 });
