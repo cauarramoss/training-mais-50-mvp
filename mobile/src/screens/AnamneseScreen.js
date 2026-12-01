@@ -44,7 +44,7 @@ export default function AnamneseScreen({ navigation }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <BackButton onClick={() => navigation.goBack()} />
+      <BackButton onPress={() => navigation.goBack()} />
 
       <View style={styles.header}>
         <Text style={styles.tag}>TRAINING +50</Text>

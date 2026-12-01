@@ -42,7 +42,7 @@ export default function CadastroScreen({ navigation }) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
-      <BackButton onClick={() => navigation.goBack()} />
+      <BackButton onPress={() => navigation.goBack()} />
 
       <View style={styles.header}>
         <Text style={styles.title}>Training +50</Text>
