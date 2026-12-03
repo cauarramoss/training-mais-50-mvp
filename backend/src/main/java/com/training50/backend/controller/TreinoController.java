@@ -6,6 +6,7 @@ import com.training50.backend.model.Usuario;
 import com.training50.backend.repository.ExercicioRepository;
 import com.training50.backend.repository.TreinoRepository;
 import com.training50.backend.repository.UsuarioRepository;
+import com.training50.backend.service.GeminiTreinoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +15,6 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/api/treinos")
@@ -30,6 +30,9 @@ public class TreinoController {
     @Autowired
     private ExercicioRepository exercicioRepository;
 
+    @Autowired
+    private GeminiTreinoService geminiTreinoService;
+
     // 1. Gerar Treino Personalizado com base na Anamnese do Usuário ("Criar Treino com IA")
     @PostMapping("/gerar/{usuarioId}")
     public ResponseEntity<?> gerarTreinoIA(@PathVariable Long usuarioId) {
@@ -39,27 +42,17 @@ public class TreinoController {
         }
 
         Usuario usuario = usuarioOpt.get();
-        String limitacao = usuario.getLimitacao() != null ? usuario.getLimitacao().toLowerCase() : "";
-        String objetivo = usuario.getObjetivo() != null ? usuario.getObjetivo() : "Mobilidade e Saúde";
-
-        // Busca todos os exercícios e filtra os que possuem contraindicação compatível com a limitação do usuário
         List<Exercicio> todosExercicios = exercicioRepository.findAll();
-        List<Exercicio> seguros = todosExercicios.stream()
-                .filter(ex -> {
-                    String contra = ex.getContraIndicacao() != null ? ex.getContraIndicacao().toLowerCase() : "nenhuma";
-                    if (contra.equals("nenhuma") || limitacao.isEmpty()) return true;
-                    return !limitacao.contains(contra);
-                })
-                .limit(4) // Seleciona 4 exercícios seguros para a sessão do dia
-                .collect(Collectors.toList());
+
+        GeminiTreinoService.PlanoGeradoIA plano = geminiTreinoService.gerarPlanoPersonalizado(usuario, todosExercicios);
 
         Treino novoTreino = new Treino();
         novoTreino.setUsuario(usuario);
-        novoTreino.setTitulo("Treino Adaptado - " + objetivo);
-        novoTreino.setFoco(objetivo);
+        novoTreino.setTitulo(plano.titulo());
+        novoTreino.setFoco(plano.foco());
         novoTreino.setDataCriacao(LocalDate.now());
         novoTreino.setConcluido(false);
-        novoTreino.setExercicios(seguros);
+        novoTreino.setExercicios(plano.exercicios());
 
         Treino salvo = treinoRepository.save(novoTreino);
         return ResponseEntity.ok(salvo);
