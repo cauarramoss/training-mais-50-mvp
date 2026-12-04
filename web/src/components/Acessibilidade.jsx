@@ -4,16 +4,16 @@ export default function Acessibilidade() {
   const [tamanho, setTamanho] = useState(
     Number(localStorage.getItem('tamanhoFonte')) || 100
   );
-  const [escuro, setEscuro] = useState(
-    localStorage.getItem('modoEscuro') === 'true'
+  const [claro, setClaro] = useState(
+    localStorage.getItem('modoClaro') === 'true'
   );
 
   useEffect(() => {
     document.documentElement.style.fontSize = tamanho + '%';
-    document.body.classList.toggle('modo-escuro', escuro);
+    document.body.classList.toggle('modo-claro', claro);
     localStorage.setItem('tamanhoFonte', tamanho);
-    localStorage.setItem('modoEscuro', escuro);
-  }, [tamanho, escuro]);
+    localStorage.setItem('modoClaro', claro);
+  }, [tamanho, claro]);
 
   return (
     <div className="acessibilidade">
@@ -37,10 +37,10 @@ export default function Acessibilidade() {
 
       <button
         type="button"
-        onClick={() => setEscuro(!escuro)}
-        aria-pressed={escuro}
+        onClick={() => setClaro(!claro)}
+        aria-pressed={claro}
       >
-        {escuro ? '☀️ Modo claro' : '🌙 Modo escuro'}
+        {claro ? '🌙 Modo escuro' : '☀️ Modo claro'}
       </button>
     </div>
   );

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ScrollView } from 'react-native';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ScrollView, Image } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Zap, ArrowRight } from 'lucide-react-native';
+import { ArrowRight } from 'lucide-react-native';
 import { api } from '../services/api';
 
 export default function LoginScreen({ navigation }) {
@@ -25,10 +25,11 @@ export default function LoginScreen({ navigation }) {
   return (
     <ScrollView contentContainerStyle={styles.container}>
       <View style={styles.header}>
-        <View style={styles.logoCircle}>
-          <Zap size={40} color="#22C55E" />
-        </View>
-        <Text style={styles.title}>Training +50</Text>
+        <Image
+          source={require('../../assets/logo.png')}
+          style={styles.logoImage}
+          resizeMode="contain"
+        />
         <Text style={styles.subtitle}>Sua vida com mais movimento!</Text>
       </View>
 
@@ -71,18 +72,13 @@ export default function LoginScreen({ navigation }) {
 
 const styles = StyleSheet.create({
   container: { flexGrow: 1, backgroundColor: '#000000', padding: 24, justifyContent: 'center' },
-  header: { alignItems: 'center', marginBottom: 32 },
-  logoCircle: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: 'rgba(22, 163, 74, 0.2)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
+  header: { alignItems: 'center', marginBottom: 28 },
+  logoImage: {
+    width: 240,
+    height: 150,
+    marginBottom: 8,
   },
-  title: { fontSize: 36, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 6 },
-  subtitle: { fontSize: 18, color: '#D1D5DB', textAlign: 'center' },
+  subtitle: { fontSize: 18, color: '#D1D5DB', textAlign: 'center', fontWeight: '600' },
   sectionHeading: { fontSize: 24, fontWeight: 'bold', color: '#FFFFFF', marginBottom: 18, marginLeft: 4 },
   label: { fontSize: 16, fontWeight: '500', color: '#E5E7EB', marginBottom: 8, marginLeft: 4 },
   input: {

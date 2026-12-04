@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap');
 
 * {
   box-sizing: border-box;
@@ -6,46 +6,51 @@
   padding: 0;
 }
 
+/* PALETA EXATA DO MOBILE */
 body {
   font-family: Arial, sans-serif;
   font-size: 1.125rem;
   line-height: 1.6;
-  background-color: #D4E8D6;
-  color: #222222;
+  background-color: #000000;
+  color: #FFFFFF;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 header {
-  background-color: #2F4F3A;
-  color: white;
+  background-color: #000000;
+  border-bottom: 1px solid #1F2937;
+  color: #FFFFFF;
   text-align: center;
-  padding: 30px 20px;
+  padding: 28px 20px;
 }
 
 header h1 {
   font-family: 'Montserrat', sans-serif;
-  color: #E8F3E9;
+  color: #FFFFFF;
   font-size: 2.375rem;
   margin-bottom: 10px;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 header p {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
+  font-weight: 600;
+  color: #D1D5DB;
 }
 
 main {
   max-width: 900px;
-  margin: 40px auto;
+  margin: 36px auto;
   padding: 0 20px;
 }
 
 section {
-  background-color: #E8F3E9;
+  background-color: #090D16;
+  border: 1.5px solid #1F2937;
   padding: 35px;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.10);
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
 }
 
 section + section {
@@ -53,12 +58,14 @@ section + section {
 }
 
 section h2 {
+  font-family: 'Montserrat', sans-serif;
   font-size: 1.75rem;
   margin-bottom: 20px;
-  color: #0b2418;
+  color: #FFFFFF;
 }
 
 .subtitulo-secao {
+  color: #D1D5DB;
   margin-bottom: 20px;
 }
 
@@ -69,143 +76,157 @@ form {
 }
 
 form label {
-  font-size: 1.125rem;
-  font-weight: bold;
-  color: #173B2B;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #E5E7EB;
 }
 
 form input,
-form textarea {
+form textarea,
+select {
   width: 100%;
-  padding: 14px;
+  padding: 16px;
   font-family: Arial, sans-serif;
-  font-size: 1.125rem;
-  border: 2px solid #173B2B;
-  border-radius: 8px;
+  font-size: 1.1rem;
+  background-color: #111827;
+  color: #FFFFFF;
+  border: 2px solid #374151;
+  border-radius: 14px;
 }
 
 select {
-  width: 100%;
-  height: 50px;
-  padding: 10px;
-  font-size: 1.125rem;
-  border: 2px solid #173B2B;
-  border-radius: 8px;
-  background-color: white;
+  height: 56px;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+  color: #6B7280;
 }
 
 form input:focus,
 form select:focus,
 form textarea:focus {
-  outline: 3px solid #173B2B;
-  outline-offset: 2px;
+  outline: none;
+  border-color: #22C55E;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
 }
 
+/* BOTÕES PRINCIPAIS (VERDE NEON EXATO DO MOBILE) */
 form button,
 .botao-treino,
 .botoes-perfil button,
 .btn-perfil {
   width: 100%;
-  padding: 15px 20px;
-  font-size: 1.125rem;
-  font-weight: bold;
-  color: white;
-  background-color: #173B2B;
+  padding: 16px 22px;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: #030712;
+  background-color: #3ee084;
   border: none;
-  border-radius: 8px;
+  border-radius: 14px;
   cursor: pointer;
   margin-top: 10px;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 form button:hover,
 .botao-treino:hover,
 .botoes-perfil button:hover,
 .btn-perfil:hover {
-  background-color: #2F4F3A;
+  background-color: #22C55E;
 }
 
 form button:disabled,
 .botao-treino:disabled {
-  opacity: 0.65;
+  opacity: 0.6;
   cursor: not-allowed;
 }
 
 section a {
-  color: #173B2B;
+  color: #4ADE80;
   font-weight: bold;
-  text-decoration: none;
-}
-
-section a:hover {
   text-decoration: underline;
 }
 
-.link-rodape {
-  margin-top: 20px;
+section a:hover {
+  color: #22C55E;
 }
 
+.link-rodape {
+  margin-top: 22px;
+  text-align: center;
+  color: #D1D5DB;
+}
+
+/* NAVEGAÇÃO DO TOPO */
 header nav {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 15px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 header nav a {
-  color: #E8F3E9;
+  color: #E5E7EB;
   text-decoration: none;
   font-weight: bold;
-  font-size: 1.125rem;
-  padding: 10px 16px;
-  border-radius: 8px;
-  background-color: #173B2B;
+  font-size: 1.05rem;
+  padding: 10px 18px;
+  border-radius: 12px;
+  background-color: #111827;
+  border: 1.5px solid #374151;
+  transition: all 0.2s ease;
 }
 
 header nav a:hover {
-  background-color: #356B4C;
+  background-color: #3ee084;
+  color: #030712;
+  border-color: #3ee084;
 }
 
 .imagem-treino {
   width: 100%;
   height: 300px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 14px;
   margin: 15px 0 20px;
+  border: 1.5px solid #374151;
 }
 
 .dica-saude {
-  border-left: 6px solid #355E3B;
+  border-left: 5px solid #22C55E;
   padding: 25px;
 }
 
 .dica-saude h3 {
-  color: #173B2B;
-  font-size: 1.375rem;
+  color: #4ADE80;
+  font-size: 1.3rem;
   margin-bottom: 10px;
 }
 
 .msg-home {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 600;
-  color: #0b2418;
+  color: #4ADE80;
   margin-bottom: 15px;
 }
 
 .logo {
-  width: 250px;
+  width: 240px;
   height: auto;
   display: block;
   margin: 0 auto 10px;
 }
 
 .alerta-erro {
-  background-color: #FDECEA;
-  color: #8A1F11;
-  border: 2px solid #D93025;
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #FCA5A5;
+  border: 1.5px solid #EF4444;
   padding: 12px 16px;
-  border-radius: 8px;
+  border-radius: 12px;
   font-weight: bold;
   margin-bottom: 15px;
 }
@@ -223,9 +244,9 @@ header nav a:hover {
   display: flex;
   align-items: center;
   gap: 18px;
-  background-color: #FFFFFF;
-  border: 2px solid #B7D4BC;
-  border-radius: 12px;
+  background-color: #111827;
+  border: 2px solid #374151;
+  border-radius: 16px;
   padding: 16px;
 }
 
@@ -233,43 +254,49 @@ header nav a:hover {
   width: 110px;
   height: 110px;
   object-fit: contain;
-  background-color: #132A1E;
-  border-radius: 10px;
+  background-color: #000000;
+  border: 1px solid #374151;
+  border-radius: 12px;
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .info-exercicio h3 {
-  font-size: 1.25rem;
-  color: #173B2B;
+  font-size: 1.2rem;
+  color: #FFFFFF;
   margin-bottom: 6px;
+}
+
+.info-exercicio p {
+  color: #D1D5DB;
 }
 
 .btn-ver-gif {
   margin-top: 10px;
-  background-color: #2F4F3A;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  padding: 10px 16px;
-  font-size: 1rem;
+  background-color: rgba(20, 83, 45, 0.5);
+  color: #4ADE80;
+  border: 1.5px solid #22C55E;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
   font-weight: bold;
   cursor: pointer;
 }
 
 .btn-ver-gif:hover {
-  background-color: #173B2B;
+  background-color: #3ee084;
+  color: #030712;
 }
 
 .card-historico {
-  background-color: #FFFFFF;
-  border: 2px solid #B7D4BC;
-  border-radius: 10px;
+  background-color: #111827;
+  border: 2px solid #374151;
+  border-radius: 16px;
   padding: 18px;
 }
 
 .card-historico h3 {
-  color: #173B2B;
+  color: #4ADE80;
   margin-bottom: 8px;
 }
 
@@ -277,7 +304,7 @@ header nav a:hover {
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.72);
+  background: rgba(0, 0, 0, 0.85);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -286,13 +313,14 @@ header nav a:hover {
 }
 
 .modal-card {
-  background-color: #E8F3E9;
-  color: #173B2B;
+  background-color: #090D16;
+  border: 2px solid #374151;
+  color: #FFFFFF;
   max-width: 520px;
   width: 100%;
-  border-radius: 14px;
+  border-radius: 18px;
   padding: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
 }
 
 .modal-topo {
@@ -304,18 +332,19 @@ header nav a:hover {
 }
 
 .btn-fechar-modal {
-  background-color: #8A1F11;
+  background-color: #EF4444;
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 8px 14px;
   font-weight: bold;
   cursor: pointer;
 }
 
 .modal-gif-box {
-  background-color: #132A1E;
-  border-radius: 12px;
+  background-color: #000000;
+  border: 1.5px solid #374151;
+  border-radius: 14px;
   padding: 12px;
   text-align: center;
   margin-bottom: 16px;
@@ -329,13 +358,15 @@ header nav a:hover {
 
 .modal-detalhes p {
   margin-bottom: 6px;
+  color: #E5E7EB;
 }
 
 .modal-descricao {
   margin-top: 10px;
+  color: #D1D5DB !important;
 }
 
-/* ACESSIBILIDADE */
+/* BARRA DE ACESSIBILIDADE */
 .acessibilidade {
   display: flex;
   justify-content: center;
@@ -343,68 +374,79 @@ header nav a:hover {
   flex-wrap: wrap;
   gap: 8px;
   padding: 6px 12px;
-  background-color: #E0EDE2;
+  background-color: #111827;
+  border: 1.5px solid #374151;
   width: fit-content;
   max-width: 100%;
-  margin: 12px auto 0;
-  border-radius: 10px;
+  margin: 14px auto 0;
+  border-radius: 12px;
 }
 
 .acessibilidade button {
-  background-color: #173B2B;
-  color: white;
-  font-size: 1rem;
-  font-weight: bold;
-  padding: 10px 15px;
-  min-height: 44px;
+  background-color: #3ee084;
+  color: #030712;
+  font-size: 0.95rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  min-height: 40px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   cursor: pointer;
 }
 
 .acessibilidade button:hover {
-  background-color: #356B4C;
+  background-color: #22C55E;
 }
 
 .acessibilidade button:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* MODO ESCURO */
-body.modo-escuro {
-  background-color: #17251D;
-  color: #F1F7F2;
+/* MODO CLARO OPCIONAL (BOTÃO DE ACESSIBILIDADE) */
+body.modo-claro {
+  background-color: #D4E8D6;
+  color: #173B2B;
 }
 
-body.modo-escuro h1,
-body.modo-escuro h2,
-body.modo-escuro h3,
-body.modo-escuro p,
-body.modo-escuro label {
-  color: #F1F7F2;
+body.modo-claro header {
+  background-color: #2F4F3A;
+  color: #FFFFFF;
 }
 
-body.modo-escuro section,
-body.modo-escuro .modal-card {
-  background-color: #24382C;
-  color: #F1F7F2;
+body.modo-claro header p {
+  color: #E8F3E9;
 }
 
-body.modo-escuro .card-exercicio,
-body.modo-escuro .card-historico {
-  background-color: #1D2E24;
-  border-color: #3D5E4A;
+body.modo-claro section,
+body.modo-claro .modal-card {
+  background-color: #E8F3E9;
+  border-color: #B7D4BC;
+  color: #173B2B;
 }
 
-body.modo-escuro .acessibilidade {
-  background-color: #24382C;
+body.modo-claro h2,
+body.modo-claro h3,
+body.modo-claro p,
+body.modo-claro label {
+  color: #173B2B;
 }
 
-body.modo-escuro input,
-body.modo-escuro select,
-body.modo-escuro textarea {
-  background-color: #304A39;
-  color: white;
-  border: 1px solid #A6C4AE;
+body.modo-claro input,
+body.modo-claro select,
+body.modo-claro textarea {
+  background-color: #FFFFFF;
+  color: #173B2B;
+  border-color: #173B2B;
+}
+
+body.modo-claro .card-exercicio,
+body.modo-claro .card-historico {
+  background-color: #FFFFFF;
+  border-color: #B7D4BC;
+}
+
+body.modo-claro .acessibilidade {
+  background-color: #E0EDE2;
+  border-color: #B7D4BC;
 }
